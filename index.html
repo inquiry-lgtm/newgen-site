@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewGen Development</title>
+<meta name="description" content="NewGen Development builds attainable homes and neighborhood-scale, mixed-use places in Milwaukee, Wisconsin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3CclipPath id='q'%3E%3Crect width='100' height='100'/%3E%3C/clipPath%3E%3Cg clip-path='url%28%23q%29'%3E%3Crect width='100' height='100' fill='%23123d2f'/%3E%3Cpath d='M55 0V64M55 37H100M33 38V100M0 67H33' stroke='%23f6f1e7' stroke-width='3.6'/%3E%3Cpath d='M-4.4 -5L92.4 105' stroke='%23f6f1e7' stroke-width='7.5'/%3E%3Cpath d='M-2.3 -6.9L94.5 103.1' stroke='%23b08a5a' stroke-width='2.2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a company site that reads credible, warm and grounded, not flashy
+   IDEA an architect's street elevation of a Milwaukee block: duplexes, a new frame going up, a corner mixed-use building
+   PICTURE full-width layered streetscape under the headline; a night elevation of Satin Doll in the work section
+   COLOUR NewGen brand: deep green fields, warm cream ground, tan accent; Satin Doll keeps its own red
+   TYPE Montserrat display to match the wordmark + Inter text
+   LAYOUT laptop: title left with lead right, scene full-bleed below; phone: title, scene, lead stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#0b1510);--ink:light-dark(#14231c,#ebe6da);--mute:light-dark(#4d5a52,#aab5ad);
+--green:#123d2f;--tan:#b08a5a;--cream:#f6f1e7;--lake:light-dark(#123d2f,#0f3127);--lakeink:#f6f1e7;--sand:light-dark(#f2ebdc,#16211b);--accent:#9a6b35;
+--rule:light-dark(#e0d8c8,#25332b);--panel:light-dark(#f4eee2,#111c16);
+--sky1:light-dark(#cfe3f0,#0a1826);--sky2:light-dark(#f2f7fa,#1a3048);--far:light-dark(#b7cfe0,#1d3349);
+--h1:light-dark(#e9dcc0,#6e6553);--h2:light-dark(#8fb3c9,#3c5568);--h3:light-dark(#d4bf98,#5f5340);
+--roof:light-dark(#34495c,#0e1c29);--trim:light-dark(#ffffff,#c9d3dc);--win:light-dark(#2c5674,#ffd27a);
+--brick:light-dark(#a9533c,#6d3527);--leaf:light-dark(#4f8a5b,#24452c);--walk:light-dark(#dfe3e6,#2a333c);
+--street:light-dark(#5b6670,#151b21);--frame:light-dark(#c8955a,#a8793f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0 0 1em;max-width:64ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;font-size:18px}
+.mark{width:40px;height:40px;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm b{font:800 19px Montserrat,sans-serif;letter-spacing:.04em}
+.wm i{font:600 9.5px Montserrat,sans-serif;font-style:normal;letter-spacing:.34em;margin-top:4px}
+.tagline{font:600 13px Montserrat,sans-serif;letter-spacing:.12em;color:var(--accent);margin:0 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0;color:var(--mute)}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+.hero{padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero .lead{margin:0}
+.scene{display:block;width:100%;height:clamp(240px,32vw,460px);margin-top:clamp(24px,4vw,48px)}
+.focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.focus div{padding:20px 20px 4px 0;border-right:1px solid var(--rule);padding-left:20px}
+.focus div:first-child{padding-left:0}
+.focus div:last-child{border-right:0}
+.focus h3{margin-bottom:8px}
+.focus p{font-size:15px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.sand{background:var(--sand)}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;border-radius:3px;margin-bottom:16px}
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;margin:24px 0 0}
+dl.facts dt,dl.facts dd{margin:0;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+dl.facts dt{font-weight:600;padding-right:24px}
+.night{width:100%;aspect-ratio:5/4;display:block;border-radius:4px}
+.ways{border-top:2px solid var(--ink)}
+.ways div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.ways h3{margin-bottom:6px}
+.ways p{margin:0;color:var(--mute);font-size:15px}
+.then{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.then figure{margin:0}
+.then svg,.then img{width:100%;height:auto;aspect-ratio:1178/802;object-fit:cover;display:block;border-radius:4px}
+.then figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.then{grid-template-columns:minmax(0,1fr)}}
+.lake{background:var(--lake);color:var(--lakeink)}
+.lake .lead{color:#cfdccf}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:36px;border:1px solid rgba(255,255,255,.18)}
+.roles div{background:var(--lake);padding:22px}
+.roles h3{font-size:18px;margin-bottom:6px}
+.roles p{font-size:15px;color:#cfdccf;margin:0}
+.note{font-size:14px;color:var(--mute);margin-top:20px}
+.lake .note{color:#b7c8ba}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 64px;align-items:center}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.frames svg{width:100%;aspect-ratio:4/5;display:block;border-radius:4px}
+.contact{border-top:2px solid var(--ink);padding-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;border-radius:4px}
+.btn:focus-visible,.links a:focus-visible,.brand:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.addr{font-size:20px;font-weight:600;margin:16px 0 4px;overflow-wrap:anywhere}
+footer{background:var(--lake);color:#cfdccf;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer p{margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px}
+.steps button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;cursor:pointer}
+.steps button[aria-selected=true]{background:var(--lake);border-color:var(--lake);color:#fff}
+.steps button:focus-visible,.fld select:focus-visible,.fld input:focus-visible,.go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:center}
+.proc svg{width:100%;aspect-ratio:16/10;display:block;background:var(--panel);border-radius:4px}
+.proc .n{font:800 15px Archivo,sans-serif;color:var(--accent);margin-bottom:8px}
+.proc .stage{transition:opacity .5s,transform .5s}
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;margin-top:32px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.fld label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.fld select,.fld input{width:100%;font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:4px;background:var(--bg);color:var(--ink)}
+.out{background:var(--panel);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.out svg{width:100%;height:220px;display:block}
+.fit{font:800 24px Archivo,sans-serif}
+.fit.good{color:#2f7a45}.fit.maybe{color:#b0651f}.fit.out{color:var(--mute)}
+.go{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;background:var(--green);color:#fff;border:0;border-radius:4px;cursor:pointer;justify-self:start}
+.small{font-size:14px;color:var(--mute);margin:0}
+#brief{white-space:pre-wrap;font-size:14px;background:var(--bg);border:1px solid var(--rule);padding:12px;border-radius:4px;margin:0}
+@media(max-width:900px){.proc,.check{grid-template-columns:minmax(0,1fr)}.focus{grid-template-columns:repeat(2,minmax(0,1fr))}.focus div:nth-child(2){border-right:0}.focus div:nth-child(3){padding-left:0}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero .wrap,.two,.story{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.focus,.roles{grid-template-columns:minmax(0,1fr)}.focus div{padding-left:0;border-right:0;border-bottom:1px solid var(--rule)}.links{gap:4px 16px}.links a{font-size:14px}dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dd{border-top:0;padding-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none!important}}
+.rise{animation:rise 1.6s ease-out both}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="sq"><rect width="100" height="100"/></clipPath></defs><g clip-path="url(#sq)"><rect width="100" height="100" fill="var(--green)"/><path d="M55 0V64M55 37H100M33 38V100M0 67H33" stroke="var(--cream)" stroke-width="3.6"/><path d="M-4.4 -5L92.4 105" stroke="var(--cream)" stroke-width="7.5"/><path d="M-2.3 -6.9L94.5 103.1" stroke="var(--tan)" stroke-width="2.2"/></g></svg><span class="wm"><b>NEWGEN</b><i>DEVELOPMENT</i></span></a>
+    <div class="links"><a href="#approach">Approach</a><a href="#process">Process</a><a href="#work">Work</a><a href="#sites">Sites</a><a href="#founder">Founder</a><a href="#team">Team</a><a href="#contact">Contact</a></div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div><p class="tagline">A partner in building neighborhoods for future generations.</p><h1>Attainable homes and neighborhood places for Milwaukee.</h1></div>
+    <p class="lead">NewGen Development is a Milwaukee real estate developer focused on attainable homeownership, neighborhood-scale infill and mixed-use buildings on the corridors where community already lives.</p>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated Milwaukee block: duplexes, a new home being framed, and a corner mixed-use building"></svg>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <div class="two">
+      <h2>Development that starts with the people who already live here.</h2>
+      <div>
+        <p class="lead">Housing shapes health, wealth and belonging. NewGen works at the scale of the block: filling vacant lots, bringing corridor buildings back to life and making ownership reachable for neighborhood families.</p>
+        <p>Every project is built with residents, local businesses and community partners at the table early, and every site is treated as part of a longer neighborhood story.</p>
+      </div>
+    </div>
+    <div class="focus">
+      <div><h3>Attainable homeownership</h3><p>New homes priced so working families can buy, build equity and stay.</p></div>
+      <div><h3>Neighborhood-scale infill</h3><p>Duplexes, small multifamily and single-family homes on vacant city lots.</p></div>
+      <div><h3>Corridor mixed-use</h3><p>Ground-floor culture and local business with homes above, on Milwaukee's commercial streets.</p></div>
+      <div><h3>Community-rooted programming</h3><p>Arts, trades and gathering space built into the buildings, not added later.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" style="border-top:1px solid var(--rule)">
+  <div class="wrap">
+    <h2>How a NewGen project comes together.</h2>
+    <div class="steps" role="tablist" aria-label="Development process" id="steps"></div>
+    <div class="proc">
+      <div aria-live="polite"><div class="n" id="pn"></div><h3 id="pt" style="font-size:26px;margin-bottom:12px"></h3><p class="lead" id="pd"></p></div>
+      <svg id="build" viewBox="0 0 640 400" role="img" aria-label="A building rising on a lot, stage by stage"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="work">
+  <div class="wrap">
+    <span class="tag">In predevelopment</span>
+    <h2>Satin Doll: what stood here, and what comes next.</h2>
+    <div class="then">
+      <figure><svg id="thenart" viewBox="0 0 500 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of Satin Doll's Lounge: a black two-story building with a white sign band and red and black patterned panels"></svg><figcaption>Then: Satin Doll's Lounge, 2337 W. Fond du Lac Avenue</figcaption></figure>
+      <figure><img src="satin-doll-concept.jpg" alt="Concept rendering of the new Satin Doll building at 2337 W. Fond du Lac Avenue: a five-story building with red accents, a ground-floor venue and homes above" width="1178" height="802"><figcaption>Next: Satin Doll, reimagined (early concept rendering)</figcaption></figure>
+    </div>
+    <div class="two" style="margin-top:40px">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:12px">What stood here</h3>
+        <p>For decades, 2337 W. Fond du Lac Avenue was home to Satin Doll's Lounge, run by Minnette Wilson, known to everyone as "the Satin Doll." As a young dancer she toured with Duke Ellington's band, and she always maintained that she was the inspiration for his song "Satin Doll." Downstairs, she kept a party room dedicated to Ellington, its walls covered in photographs from those years.</p>
+        <p>At a time when Black musicians were shut out of many downtown venues, her lounge was a safe, invite-only refuge where Milwaukee's jazz scene could gather. A sign on the door asked that guests be 38 or older. Ms. Wilson passed away in 2017, the lounge closed, and in 2024 the building was slated for demolition.</p>
+      </div>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:12px">What comes next</h3>
+        <p>NewGen's Satin Doll carries her name and spirit forward: a new mixed-use building with a ground-floor jazz and culture venue, a daytime neighborhood business, and new homes above.</p>
+        <p>It is designed to give the corridor a reason to slow down: music at night, fresh bread and coffee in the morning, hands-on arts and trades classes, and residents upstairs who keep the street alive all day.</p>
+        <dl class="facts">
+          <dt>Location</dt><dd>2337 W. Fond du Lac Avenue, Milwaukee</dd>
+          <dt>Program</dt><dd>Venue and daytime commercial space, housing above</dd>
+          <dt>Stage</dt><dd>Concept design and City of Milwaukee review</dd>
+          <dt>Role</dt><dd>Lead developer</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="founder">
+  <div class="wrap two">
+    <div>
+      <h2>Njeri Jackson, founder</h2>
+      <p class="lead" style="margin-top:16px">Njeri believes housing is health. Where people live shapes how long they live, what they can pass down and whether they feel they belong.</p>
+      <p>That belief comes from a career spent close to community. She began with City Year Milwaukee, working in schools alongside young people and families. At the Medical College of Wisconsin she has spent years on public health research and leadership programs, seeing how stress and stability play out in people's lives. Her studies in African Diaspora Studies at UW-Milwaukee, focused on political economy, taught her to ask who has been left out of ownership, and why.</p>
+      <p>She moved into development to work on those questions directly, leading business development at a Milwaukee development firm, where she helped advance a pipeline of more than 50 housing units, including about 20 apartments that have been built. NewGen is the next step: her own firm, built around her own way of working.</p>
+    </div>
+    <div class="ways">
+      <div><h3>Start with who is already here</h3><p>Neighbors, block clubs and local businesses help shape a project before the drawings do.</p></div>
+      <div><h3>Build at the scale of the block</h3><p>Duplexes, infill homes and corridor buildings: projects small enough to fit the street and to be owned, operated and enjoyed by the people around them.</p></div>
+      <div><h3>Make ownership reachable</h3><p>Attainable homeownership is the long game. Every capital stack is built to keep homes within reach of the families who keep these neighborhoods going.</p></div>
+      <div><h3>Honor the story of the site</h3><p>Every lot has a history. Telling it, and building something worthy of it, is part of the work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lake" id="team">
+  <div class="wrap">
+    <div class="two">
+      <h2>The right team for each site.</h2>
+      <p class="lead">NewGen assembles a dedicated development team for every project, pairing experienced professionals with local and emerging firms so that more of the work, and the wealth, stays in the neighborhood.</p>
+    </div>
+    <div class="roles">
+      <div><h3>Architecture and design</h3><p>Concept through construction documents, shaped by community input.</p></div>
+      <div><h3>Lending and capital</h3><p>Community and mission-driven lenders, grants and public financing.</p></div>
+      <div><h3>Financial advisory</h3><p>Tax credit, underwriting and capital stack expertise.</p></div>
+      <div><h3>General contracting</h3><p>Licensed builders with local and emerging subcontractor participation.</p></div>
+      <div><h3>Property management</h3><p>Lease-up and long-term operations that keep homes well cared for.</p></div>
+      <div><h3>Community partners</h3><p>Nonprofits, neighborhood groups and the businesses that will anchor each building.</p></div>
+    </div>
+    <p class="note">Partner firms will be listed here as each project team is confirmed.</p>
+  </div>
+</section>
+
+<section class="band" id="stories">
+  <div class="wrap story">
+    <div>
+      <h2>Every site has a story.</h2>
+      <p class="lead" style="margin-top:16px">Before a building goes up, there is a history: the people who lived there, the businesses that shaped the corner, what the block hopes to become.</p>
+      <p>A visual storytelling series following NewGen's projects from first idea to opening day is coming soon on Instagram.</p>
+    </div>
+    <div class="frames" aria-hidden="true">
+      <svg viewBox="0 0 200 250"><rect width="200" height="250" fill="var(--sand)"/><rect x="0" y="190" width="200" height="60" fill="var(--walk)"/><path d="M40 190V110l60-40 60 40v80" fill="none" stroke="var(--frame)" stroke-width="5"/><path d="M60 190v-80M80 190V96M100 190V82M120 190V96M140 190v-80" stroke="var(--frame)" stroke-width="3"/></svg>
+      <svg viewBox="0 0 200 250"><rect width="200" height="250" fill="var(--lake)"/><circle cx="150" cy="60" r="22" fill="#f1e6cf" opacity=".9"/><rect x="30" y="90" width="140" height="160" fill="var(--brick)"/><rect x="30" y="200" width="140" height="50" fill="#ffd27a"/><rect x="45" y="110" width="28" height="30" fill="#ffd27a"/><rect x="86" y="110" width="28" height="30" fill="#ffd27a" opacity=".6"/><rect x="127" y="110" width="28" height="30" fill="#ffd27a"/><rect x="45" y="155" width="28" height="30" fill="#ffd27a" opacity=".6"/><rect x="127" y="155" width="28" height="30" fill="#ffd27a" opacity=".8"/></svg>
+      <svg viewBox="0 0 200 250"><rect width="200" height="250" fill="var(--panel)"/><rect x="0" y="200" width="200" height="50" fill="var(--walk)"/><circle cx="60" cy="170" r="16" fill="var(--accent)"/><rect x="46" y="186" width="28" height="44" rx="10" fill="var(--accent)"/><circle cx="110" cy="166" r="16" fill="var(--lake)"/><rect x="96" y="182" width="28" height="48" rx="10" fill="var(--lake)"/><circle cx="152" cy="176" r="13" fill="var(--h3)"/><rect x="141" y="189" width="22" height="38" rx="9" fill="var(--h3)"/><circle cx="100" cy="70" r="34" fill="var(--leaf)"/><rect x="96" y="96" width="8" height="60" fill="var(--roof)"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sites" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="two">
+      <h2>Have a lot or building in Milwaukee?</h2>
+      <p class="lead">NewGen is looking for vacant lots, small corridor buildings and properties owners want to see go to good use. Describe the site for a quick read on fit.</p>
+    </div>
+    <div class="check">
+      <form class="form" id="siteform">
+        <div class="fld"><label for="f-type">Site type</label><select id="f-type"><option value="lot">Vacant lot</option><option value="corridor" selected>Corridor storefront building</option><option value="house">Existing house or duplex</option><option value="large">Larger building or campus</option></select></div>
+        <div class="fld"><label for="f-area">Neighborhood</label><select id="f-area"><option>North Side</option><option selected>Fond du Lac Avenue corridor</option><option>Lindsay Heights</option><option>Near West Side</option><option>Other Milwaukee neighborhood</option><option value="outside">Outside Milwaukee</option></select></div>
+        <div class="fld"><label for="f-width">Lot frontage (feet)</label><input id="f-width" type="number" inputmode="numeric" min="20" max="400" step="5" value="60"></div>
+        <div class="fld"><label for="f-occ">Occupancy</label><select id="f-occ"><option>Vacant</option><option>Partly occupied</option><option>Occupied</option></select></div>
+        <div class="fld"><label for="f-own">Owner</label><select id="f-own"><option>City of Milwaukee</option><option selected>Private owner</option><option>Nonprofit or church</option><option>Not sure</option></select></div>
+        <div class="fld"><label for="f-you">You are</label><select id="f-you"><option>Property owner</option><option>Neighbor or community member</option><option>City or public partner</option><option>Broker</option></select></div>
+      </form>
+      <div class="out" aria-live="polite">
+        <div class="fit" id="fit"></div>
+        <p class="small" id="why" style="font-size:15px"></p>
+        <svg id="mass" viewBox="0 0 600 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+        <p class="small">Illustrative massing only. Not an offer or a zoning determination.</p>
+        <button class="go" type="button" id="send">Prepare a site note</button>
+        <pre id="brief" hidden></pre>
+        <p class="small" id="sendmsg" hidden>Copy the note and email it to inquiry@newgendevelopmentmke.com.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap two contact">
+    <h2>Let's build something on your block.</h2>
+    <div>
+      <p class="lead">NewGen welcomes conversations with lenders, funders, City and community partners, landowners and neighbors.</p>
+      <p class="addr">inquiry@newgendevelopmentmke.com</p>
+      <p style="color:var(--mute)">Milwaukee, Wisconsin</p>
+      <a class="btn" href="mailto:inquiry@newgendevelopmentmke.com">Email NewGen</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><p>© 2026 NewGen Development LLC. Milwaukee, Wisconsin. A partner in building neighborhoods for future generations.</p><p>inquiry@newgendevelopmentmke.com</p></div>
+</footer>
+
+<script>
+{
+const svgNS='http://www.w3.org/2000/svg';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const duplex=(x,c)=>`<g transform="translate(${x},150)" color="var(${c})">
+<rect x="10" y="70" width="140" height="160" fill="currentColor"/><rect x="112" y="70" width="38" height="160" fill="#000" opacity=".12"/>
+<path d="M0 80L80 8L160 80Z" fill="var(--roof)"/><path d="M0 80L80 8L84 13L8 82Z" fill="#fff" opacity=".18"/>
+<rect x="68" y="40" width="24" height="24" fill="var(--win)"/>
+<rect x="4" y="86" width="152" height="8" fill="var(--trim)"/><rect x="16" y="94" width="6" height="56" fill="var(--trim)"/><rect x="138" y="94" width="6" height="56" fill="var(--trim)"/><rect x="16" y="132" width="128" height="4" fill="var(--trim)"/>
+<rect x="30" y="100" width="30" height="30" fill="var(--win)"/><rect x="100" y="100" width="30" height="30" fill="var(--win)"/>
+<rect x="4" y="150" width="152" height="8" fill="var(--trim)"/><rect x="16" y="158" width="6" height="72" fill="var(--trim)"/><rect x="138" y="158" width="6" height="72" fill="var(--trim)"/>
+<rect x="30" y="170" width="30" height="36" fill="var(--win)"/><rect x="100" y="170" width="30" height="36" fill="var(--win)"/><rect x="68" y="185" width="24" height="45" fill="var(--roof)"/>
+<rect x="0" y="226" width="160" height="6" fill="#000" opacity=".15"/></g>`;
+const tree=(x,s)=>`<g transform="translate(${x},380) scale(${s})"><rect x="-5" y="-80" width="10" height="80" fill="var(--roof)"/><circle cx="0" cy="-110" r="46" fill="var(--leaf)"/><circle cx="-14" cy="-122" r="22" fill="#fff" opacity=".12"/><ellipse cx="0" cy="0" rx="40" ry="5" fill="#000" opacity=".15"/></g>`;
+const frame=x=>{let s='';for(let i=0;i<=8;i++)s+=`<rect x="${x+12+i*17}" y="${i==0||i==8?250:230}" width="5" height="${i==0||i==8?130:150}" fill="var(--frame)"/>`;
+ return `<g>${s}<path d="M${x} 236L${x+80} 168L${x+160} 236" fill="none" stroke="var(--frame)" stroke-width="7"/><rect x="${x+8}" y="300" width="148" height="6" fill="var(--frame)"/><rect x="${x+8}" y="240" width="148" height="6" fill="var(--frame)"/><rect x="${x+40}" y="330" width="56" height="34" fill="var(--accent)" class="rise"/><rect x="${x+66}" y="364" width="4" height="16" fill="var(--roof)"/></g>`};
+const corner=x=>{let w='';for(let r=0;r<3;r++)for(let c=0;c<6;c++){const lit=rnd()>.35;w+=`<rect x="${x+22+c*50}" y="${90+r*62}" width="30" height="38" fill="var(--win)" opacity="${lit?1:.55}"/>`}
+ return `<g><rect x="${x}" y="70" width="320" height="310" fill="var(--brick)"/><rect x="${x+262}" y="70" width="58" height="310" fill="#000" opacity=".14"/><rect x="${x-6}" y="60" width="332" height="14" fill="var(--roof)"/><rect x="${x-6}" y="60" width="332" height="3" fill="#fff" opacity=".2"/>${w}
+<rect x="${x}" y="278" width="320" height="8" fill="var(--roof)"/><path d="M${x+10} 290h300l-14 22H${x+24}Z" fill="var(--accent)"/><rect x="${x+16}" y="312" width="288" height="68" fill="#ffd27a" opacity=".9"/><rect x="${x+150}" y="312" width="20" height="68" fill="var(--roof)"/><rect x="${x+16}" y="312" width="288" height="10" fill="#000" opacity=".12"/></g>`};
+const sky=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs><rect width="1440" height="460" fill="url(#sk)"/>`;
+let far='';for(let i=0;i<22;i++){const w=40+rnd()*60,h=60+rnd()*150;far+=`<rect x="${i*68}" y="${380-h-90}" width="${w}" height="${h+90}" fill="var(--far)"/>`}
+const ground=`<rect y="380" width="1440" height="22" fill="var(--walk)"/><rect y="400" width="1440" height="4" fill="#000" opacity=".12"/><rect y="404" width="1440" height="56" fill="var(--street)"/>${Array.from({length:18},(_,i)=>`<rect x="${i*84+20}" y="430" width="44" height="4" fill="#fff" opacity=".55"/>`).join('')}`;
+document.getElementById('scene').innerHTML=sky+far+ground+duplex(30,'--h1')+duplex(215,'--h2')+frame(410)+duplex(600,'--h3')+tree(800,1)+corner(870)+tree(1235,.9)+duplex(1275,'--h1')+tree(195,.75);
+const n=document.getElementById('night')||document.createElementNS(svgNS,'svg');
+let stars='';for(let i=0;i<40;i++)stars+=`<circle cx="${rnd()*500}" cy="${rnd()*140}" r="${rnd()*1.4+.4}" fill="#fff" opacity="${.4+rnd()*.5}"/>`;
+let nw='';for(let r=0;r<3;r++)for(let c=0;c<5;c++)nw+=`<rect x="${92+c*58}" y="${92+r*52}" width="34" height="34" fill="#ffd27a" opacity="${rnd()>.3?.95:.3}"/>`;
+n.innerHTML=`<defs><linearGradient id="ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2b"/><stop offset="1" stop-color="#1d3a57"/></linearGradient><radialGradient id="gl" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+<rect width="500" height="400" fill="url(#ns)"/>${stars}<circle cx="420" cy="58" r="20" fill="#f1e6cf"/>
+<rect x="70" y="60" width="360" height="300" fill="#7a3a2a"/><rect x="380" y="60" width="50" height="300" fill="#000" opacity=".2"/><rect x="62" y="50" width="376" height="14" fill="#0e1c29"/>${nw}
+<rect x="70" y="250" width="360" height="8" fill="#0e1c29"/><rect x="110" y="262" width="280" height="40" rx="3" fill="#0e1c29"/><rect x="114" y="266" width="272" height="32" rx="2" fill="none" stroke="#e2553a" stroke-width="2"/>
+<text x="250" y="290" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="22" fill="#ffd27a" letter-spacing="1">Satin Doll</text>
+<rect x="84" y="306" width="332" height="54" fill="#ffd27a"/><rect x="240" y="306" width="20" height="54" fill="#0e1c29"/><rect x="0" y="360" width="500" height="40" fill="#2a333c"/><rect x="0" y="360" width="500" height="80" fill="url(#gl)"/>
+<circle cx="150" cy="342" r="8" fill="#0e1c29"/><rect x="143" y="350" width="14" height="10" fill="#0e1c29"/><circle cx="330" cy="340" r="8" fill="#0e1c29"/><rect x="323" y="348" width="14" height="12" fill="#0e1c29"/>`;
+
+/* then: the original lounge */
+let tw='';for(let i=0;i<30;i++)tw+=`<circle cx="${rnd()*500}" cy="${rnd()*150}" r="${rnd()*1.3+.4}" fill="#fff" opacity="${.3+rnd()*.5}"/>`;
+const T=document.getElementById('thenart');
+let chk='';for(let r=0;r<6;r++)for(let c=0;c<4;c++)chk+=`<rect x="${40+c*18}" y="${262+r*18}" width="18" height="18" fill="${(r+c)%2?'#c8202e':'#111'}"/>`;
+let tri='';for(let r=0;r<5;r++)for(let c=0;c<11;c++){const x=150+c*20,y=262+r*20;tri+=`<path d="M${x} ${y+20}L${x+10} ${y}L${x+20} ${y+20}Z" fill="${(r+c)%2?'#e9e4dc':'#c9c2b6'}"/>`}
+T.setAttribute('viewBox','0 36 500 340');
+T.innerHTML=`<defs><linearGradient id="ts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb6c8"/><stop offset="1" stop-color="#dfe6ea"/></linearGradient></defs>
+<rect y="36" width="500" height="340" fill="url(#ts)"/><rect x="0" y="210" width="40" height="150" fill="#b9c2c6"/><rect x="455" y="200" width="45" height="160" fill="#c9cdc4"/>
+<rect x="30" y="70" width="430" height="300" fill="#141414"/><rect x="430" y="70" width="30" height="300" fill="#000" opacity=".35"/><path d="M30 66h430M40 52v14M120 52v14M200 52v14M280 52v14M360 52v14M450 52v14M40 52h410" stroke="#141414" stroke-width="3"/>
+<rect x="150" y="96" width="70" height="56" fill="#f4f1ea"/><rect x="156" y="102" width="27" height="44" fill="#8aa0b0"/><rect x="187" y="102" width="27" height="44" fill="#8aa0b0"/>
+<rect x="240" y="96" width="70" height="56" fill="#f4f1ea"/><rect x="246" y="102" width="27" height="44" fill="#8aa0b0"/><rect x="277" y="102" width="27" height="44" fill="#8aa0b0"/>
+<rect x="40" y="186" width="370" height="40" fill="#f4f1ea"/><text x="225" y="214" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="25" letter-spacing="1" fill="#c8202e">SATIN DOLL'S LOUNGE</text>
+${chk}${tri}<path d="M260 272L292 302L260 332L228 302Z" fill="#c8202e"/><path d="M260 284L280 302L260 320L240 302Z" fill="#8f1520"/>
+<rect x="396" y="246" width="44" height="104" fill="#2a2a2a"/><rect x="402" y="256" width="32" height="40" fill="#5c6b75"/>
+<rect x="0" y="360" width="500" height="20" fill="#9ea4a7"/>`;
+
+/* process stepper */
+const steps=[
+['Listen','Start with the block','Before a site is chosen, NewGen meets with neighbors, block clubs, business owners and the BID to learn what the block needs and what it already has.'],
+['Secure','Gain site control','Vacant City lots, corridor buildings and properties from owners who want to see them go to good use. Site control comes with a clear plan for the community.'],
+['Design','Design with the community','Architects develop concepts that fit the scale and character of the street, refined through City design review and community feedback.'],
+['Capitalize','Build the capital stack','Mission-driven lenders, grants, tax credits and public financing are combined so homes stay attainable for neighborhood families.'],
+['Build','Build locally','Licensed contractors lead construction, with local and emerging subcontractors on the job so the work builds neighborhood wealth.'],
+['Steward','Steward for the long term','Homeownership pathways, careful lease-up and long-term management keep buildings well cared for and rooted in the neighborhood.']];
+const B=document.getElementById('build');
+let figs=(x,o)=>[0,1,2].map(i=>`<circle cx="${x+i*34}" cy="${300-(i%2)*6}" r="10" fill="${['var(--accent)','var(--lake)','var(--h3)'][i]}"/><rect x="${x+i*34-9}" y="${310-(i%2)*6}" width="18" height="${26+(i%2)*6}" rx="7" fill="${['var(--accent)','var(--lake)','var(--h3)'][i]}"/>`).join('');
+let bw='';for(let r=0;r<3;r++)for(let c=0;c<4;c++)bw+=`<rect x="${240+c*44}" y="${140+r*50}" width="24" height="30" class="bw"/>`;
+B.innerHTML=`<rect y="336" width="640" height="64" fill="var(--walk)"/>
+<g opacity=".55"><rect x="20" y="200" width="150" height="136" fill="var(--h2)"/><path d="M10 205L95 140L180 205Z" fill="var(--roof)"/><rect x="480" y="190" width="150" height="146" fill="var(--h1)"/><path d="M470 195L555 130L640 195Z" fill="var(--roof)"/></g>
+<g class="stage" data-s="0" data-u="1">${figs(276)}</g>
+<g class="stage" data-s="1" data-u="2"><path d="M200 336V300M440 336V300" stroke="var(--frame)" stroke-width="4"/><path d="M200 306H440" stroke="var(--frame)" stroke-width="2" stroke-dasharray="6 6"/><rect x="390" y="262" width="60" height="36" fill="var(--accent)"/><rect x="418" y="298" width="4" height="38" fill="var(--roof)"/></g>
+<g class="stage" data-s="2" data-u="3"><rect x="222" y="110" width="196" height="226" fill="none" stroke="var(--lake)" stroke-width="3" stroke-dasharray="10 8"/><path d="M222 260H418M222 185H418" stroke="var(--lake)" stroke-width="1.5" stroke-dasharray="4 6"/></g>
+<g class="stage" data-s="3" data-u="3"><rect x="212" y="322" width="216" height="14" fill="var(--roof)"/>
+<rect x="40" y="70" width="140" height="44" fill="var(--lake)"/><text x="110" y="98" text-anchor="middle" fill="#fff" font-size="15" font-family="Inter,sans-serif" font-weight="600">Debt</text>
+<rect x="40" y="118" width="140" height="34" fill="var(--accent)"/><text x="110" y="141" text-anchor="middle" fill="#fff" font-size="15" font-family="Inter,sans-serif" font-weight="600">Grants</text>
+<rect x="40" y="156" width="140" height="28" fill="var(--h3)"/><text x="110" y="175" text-anchor="middle" fill="#13202c" font-size="14" font-family="Inter,sans-serif" font-weight="600">Equity</text></g>
+<g class="stage" data-s="4"><rect x="222" y="110" width="196" height="226" fill="var(--brick)"/><rect x="380" y="110" width="38" height="226" fill="#000" opacity=".14"/><rect x="214" y="100" width="212" height="12" fill="var(--roof)"/>${bw}<rect x="300" y="290" width="40" height="46" fill="var(--roof)"/></g>
+<g class="stage" data-s="5"><path d="M232 280h176l-10 14H242Z" fill="var(--accent)"/>${figs(470).replace(/cy="/g,'data-x cy="')}</g>`;
+const SB=document.getElementById('steps');
+SB.innerHTML=steps.map((s,i)=>`<button role="tab" id="st-${i}" aria-selected="false">${i+1}. ${s[0]}</button>`).join('');
+const setStep=i=>{
+ SB.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ document.getElementById('pn').textContent='Step '+(i+1)+' of 6';
+ document.getElementById('pt').textContent=steps[i][1];
+ document.getElementById('pd').textContent=steps[i][2];
+ B.querySelectorAll('.stage').forEach(g=>{const s=+g.dataset.s,u=g.dataset.u===undefined?9:+g.dataset.u;const on=i>=s&&i<=u;g.style.opacity=on?1:0;g.style.transform=on?'none':'translateY(10px)'});
+ B.querySelectorAll('.bw').forEach((w,k)=>w.setAttribute('fill',i>=5&&k%5!==2?'#ffd27a':'var(--win)'));
+};
+SB.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStep(+b.id.slice(3))});
+SB.addEventListener('keydown',e=>{const cur=[...SB.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:5))%6;setStep(n);SB.children[n].focus()}});
+setStep(0);
+
+/* site check */
+const $=id=>document.getElementById(id);
+const M=$('mass');
+const gable=(x,w,h,c)=>`<rect x="${x}" y="${200-h}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-4} ${204-h}L${x+w/2} ${200-h-w*.4}L${x+w+4} ${204-h}Z" fill="var(--roof)"/><rect x="${x+w*.7}" y="${200-h}" width="${w*.3}" height="${h}" fill="#000" opacity=".12"/>`;
+const check=()=>{
+ const t=$('f-type').value,a=$('f-area').value,w=Math.max(20,Math.min(400,+$('f-width').value||60)),occ=$('f-occ').value;
+ let fit='good',why='',plan='',svg='';const span=Math.min(540,w*3);const x0=(600-span)/2;
+ if(t==='lot'){plan=w<40?'a single-family home or duplex':w<80?'two duplexes or a 4 to 6 unit building':'a row of attainable townhomes or a small apartment building';
+  const n=w<40?1:w<80?2:Math.min(6,Math.floor(w/25));const uw=span/n-10;for(let i=0;i<n;i++)svg+=gable(x0+i*(uw+10),uw,90,i%2?'var(--h2)':'var(--h1)');if(w<25){fit='maybe';why='A narrow lot like this may suit one home or a rear cottage. '}}
+ if(t==='corridor'){const f=w<50?3:4;plan=w<50?'a ground-floor shop with homes on two floors above':'a mixed-use building with commercial space on the ground floor and homes above';
+  svg+=`<rect x="${x0}" y="${200-f*42}" width="${span}" height="${f*42}" fill="var(--brick)"/><rect x="${x0}" y="158" width="${span}" height="42" fill="#ffd27a"/><path d="M${x0+6} 154h${span-12}l-8 10H${x0+14}Z" fill="var(--accent)"/>`;
+  for(let r=1;r<f;r++)for(let c=0;c<Math.floor(span/40);c++)svg+=`<rect x="${x0+12+c*40}" y="${200-(r+1)*42+10}" width="20" height="24" fill="var(--win)"/>`}
+ if(t==='house'){plan='renovation for homeownership or an attainable rental';svg+=gable(250,100,110,'var(--h3)')+`<path d="M250 140h100M250 165h100" stroke="var(--frame)" stroke-width="3" stroke-dasharray="8 6"/>`}
+ if(t==='large'){fit='maybe';plan='a phased redevelopment, such as mixed-use or senior housing';why='Larger sites are taken on with a nonprofit or co-development partner. ';
+  svg+=`<rect x="${x0}" y="60" width="${span*.55}" height="140" fill="var(--brick)"/><rect x="${x0+span*.6}" y="100" width="${span*.4}" height="100" fill="var(--h2)"/>`}
+ if(occ==='Occupied'&&fit==='good'){fit='maybe';why+='Occupied buildings are reviewed case by case so current residents are not displaced. '}
+ if(a==='outside'){fit='out';why='NewGen currently builds in the City of Milwaukee. ';}
+ $('fit').textContent={good:'Strong fit',maybe:'Possible fit',out:'Outside current focus'}[fit];$('fit').className='fit '+fit;
+ $('why').textContent=why+(fit==='out'?'Send it anyway if you think it could work.':'A site like this could support '+plan+'.');
+ M.innerHTML=`<rect x="0" y="200" width="600" height="20" fill="var(--walk)"/><path d="M${x0} 214h${span}" stroke="var(--mute)" stroke-width="1.5"/><text x="300" y="217" text-anchor="middle" font-size="13" fill="var(--ink)" font-family="Inter,sans-serif" style="paint-order:stroke;stroke:var(--walk);stroke-width:4px">${w} ft frontage</text>`+svg;
+ $('brief').hidden=true;$('sendmsg').hidden=true;
+};
+$('siteform').addEventListener('input',check);$('siteform').addEventListener('change',check);$('siteform').addEventListener('submit',e=>e.preventDefault());
+$('send').addEventListener('click',async()=>{
+ const txt=`Site note for NewGen Development\nSite type: ${$('f-type').selectedOptions[0].text}\nNeighborhood: ${$('f-area').selectedOptions[0].text}\nFrontage: ${$('f-width').value} ft\nOccupancy: ${$('f-occ').value}\nOwner: ${$('f-own').value}\nSubmitted by: ${$('f-you').value}\nAddress and contact: `;
+ $('brief').textContent=txt;$('brief').hidden=false;$('sendmsg').hidden=false;
+ try{await navigator.clipboard.writeText(txt);$('send').textContent='Copied to clipboard'}catch(e){$('send').textContent='Note ready below'}
+});
+check();
+}
+</script>
+</body>
+</html>
